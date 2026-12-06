@@ -59,10 +59,13 @@ svg.gs{stroke:url(#gg);fill:none}
 
 /* ================= HERO ================= */
 #hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#1a0a0a;color:#fff}
-#hero .bg{position:absolute;inset:-4%;background:url('krishna.jpg') center 28%/cover no-repeat;transform:scale(1.12);transition:transform 14s cubic-bezier(.2,.6,.2,1)}
+#hero .bg{position:absolute;inset:-4%;background:#1a0a0a url('hero-sunset-hd.jpg') 52% 62%/cover no-repeat;transform:scale(1.08);transition:transform 14s cubic-bezier(.2,.6,.2,1)}
 body.opened #hero .bg{transform:scale(1)}
-@media (min-aspect-ratio:1/1){#hero .bg{background-image:url('hero-sunset-hd.jpg');background-position:52% 62%;transform:scale(1.07)}
-  body.opened #hero .bg{transform:scale(1.0)}}
+/* phone / portrait: show the whole couple (not a narrow crop) and melt the photo into the dark base */
+@media (max-aspect-ratio:1/1){
+  #hero .bg{background-size:auto 64%;background-position:50% 0;
+    -webkit-mask-image:linear-gradient(#000 50%,transparent 66%);mask-image:linear-gradient(#000 50%,transparent 66%)}
+}
 /* soft vignette + fine grain: gives a cinematic, print-like finish and hides any softness */
 #hero .grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
