@@ -578,7 +578,6 @@ img,svg{max-width:100%}
     {w:18,h:24,fill:'url(#pRose)',d:'M9 0C15 3 18 11 14 19C11 24 5 24 3 19C0 12 3 3 9 0Z',vein:'M9 3Q8 12 9 21'},
     {w:12,h:26,fill:'url(#pMari)',d:'M6 0C11 6 12 18 6 26C0 18 1 6 6 0Z',vein:'M6 3V23'},
     {w:12,h:26,fill:'url(#pMari)',d:'M6 0C11 6 12 18 6 26C0 18 1 6 6 0Z',vein:'M6 3V23'},
-    {w:14,h:24,fill:'url(#pLeaf)',d:'M7 0C14 6 14 18 7 24C0 18 0 6 7 0Z',vein:'M7 3V22'},
     {w:10,h:18,fill:'url(#pJas)',d:'M5 0C9 4 10 12 5 18C0 12 1 4 5 0Z',vein:''}
   ];
   function makePetal(scale){
@@ -586,27 +585,27 @@ img,svg{max-width:100%}
     const el=document.createElement('div'); el.className='pt';
     const w=sh.w*scale,h=sh.h*scale; el.style.width=w+'px'; el.style.height=h+'px';
     el.innerHTML=`<svg viewBox="0 0 ${sh.w} ${sh.h}"><path d="${sh.d}" fill="${sh.fill}"/>${sh.vein?`<path d="${sh.vein}" stroke="rgba(255,255,255,.28)" stroke-width=".6" fill="none"/>`:''}</svg>`;
-    if(scale>1.5) el.style.filter='blur(1.2px)';
+    el.style.opacity=.9;
     document.body.appendChild(el); return el;
   }
   /* gentle falling shower, swaying like real petals */
   function petalBurst(n){
     for(let i=0;i<n;i++){
-      const el=makePetal(.9+Math.random()*1.1);
+      const el=makePetal(.65+Math.random()*.6);
       const x0=Math.random()*innerWidth, sw=30+Math.random()*60, dir=Math.random()<.5?-1:1;
       const H=innerHeight+80, r0=Math.random()*360, r1=r0+dir*(160+Math.random()*260);
       const k=(f,xm)=>`translate(${x0+dir*sw*xm}px,${-40+H*f}px) rotate(${r0+(r1-r0)*f}deg) rotateX(${f*540}deg)`;
       const a=el.animate([
         {transform:k(0,0),opacity:0},{transform:k(.1,.4),opacity:.95,offset:.1},
         {transform:k(.35,-.8)},{transform:k(.6,.9)},{transform:k(.85,-.6),opacity:.9},{transform:k(1,.4),opacity:0}
-      ],{duration:7000+Math.random()*5000,delay:Math.random()*2600,easing:'ease-in-out',fill:'forwards'});
+      ],{duration:9000+Math.random()*5000,delay:Math.random()*4000,easing:'ease-in-out',fill:'forwards'});
       a.onfinish=()=>el.remove();
     }
   }
   /* soft bloom outwards from a point, then drift down */
   function flowerBurst(x,y,n){
     for(let i=0;i<n;i++){
-      const el=makePetal(.9+Math.random()*1.0);
+      const el=makePetal(.65+Math.random()*.6);
       const ang=-Math.PI/2+(Math.random()-.5)*Math.PI*1.25, dist=90+Math.random()*Math.min(260,innerWidth*.45);
       const px=x+Math.cos(ang)*dist, py=y+Math.sin(ang)*dist, r=Math.random()*360, dir=Math.random()<.5?-1:1;
       const fx=px+(Math.random()-.5)*140, fy=innerHeight+70;
@@ -624,7 +623,7 @@ img,svg{max-width:100%}
     if(opened) return; opened=true;
     gate.classList.add('open');
     document.body.classList.add('opened');
-    setTimeout(()=>petalBurst(40),900);
+    setTimeout(()=>petalBurst(12),900);
     setTimeout(()=>{gate.classList.add('gone');document.body.classList.remove('locked')},2100);
     tryMusic();
   });
@@ -662,8 +661,8 @@ img,svg{max-width:100%}
   btn.addEventListener('click',()=>{
     const r=btn.getBoundingClientRect();
     btn.disabled=true;
-    flowerBurst(r.left+r.width/2,r.top+r.height/2,40);
-    setTimeout(()=>petalBurst(30),600);
+    flowerBurst(r.left+r.width/2,r.top+r.height/2,16);
+    setTimeout(()=>petalBurst(8),600);
     ['b1','b2','b3'].forEach((id,i)=>{
       const box=document.getElementById(id), strip=box.querySelector('.strip');
       const h=box.offsetHeight; box.style.setProperty('--h',h+'px');
@@ -673,7 +672,7 @@ img,svg{max-width:100%}
         requestAnimationFrame(()=>requestAnimationFrame(()=>{ strip.style.transform='translateY('+(-(n-1)*h)+'px)'; }));
       },250+i*450);
     });
-    setTimeout(()=>{after.classList.add('show');petalBurst(20)},3600);
+    setTimeout(()=>{after.classList.add('show');petalBurst(6)},3600);
   });
 
   /* countdown: 19 Jan 2027, 2:00 PM IST */
